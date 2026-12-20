@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eva Physiotherapy Clinic — Physiotherapy Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #604830;
+      --accent: #a87860;
+      --surface: #f8fafc;
+      --bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.65; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header.navbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { font-weight: 800; font-size: 1.08rem; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.92rem; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--primary) 60%, transparent); }
+    .btn-secondary { background: rgba(255,255,255,0.9); color: #0f172a; border: 1px solid var(--border); }
+    .hero { position: relative; padding: 92px 0 84px; overflow: hidden; background: radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 55%), linear-gradient(180deg, var(--bg), var(--surface)); color: var(--text); }
+    .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.35; pointer-events: none; animation: floatOrb 9s ease-in-out infinite alternate; }
+    .orb-1 { width: 340px; height: 340px; background: var(--primary); top: -80px; right: 5%; }
+    .orb-2 { width: 260px; height: 260px; background: var(--accent); bottom: -70px; left: 8%; animation-delay: 2s; }
+    @keyframes floatOrb { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(24px,-24px,0) scale(1.08); } }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center; }
+    .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 18px; }
+    .card { background: #fff; color: #0f172a; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease; box-shadow: 0 12px 32px -20px rgba(15,23,42,0.18); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 860px) { .hero-grid, .two-col { grid-template-columns: 1fr !important; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="navbar" data-section="navbar" data-element="@navbar" data-label="Navigation Bar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" data-section="navbar" data-element="@navbar.brand">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--primary);"></span>
+        <span>Eva Physiotherapy Clinic</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#gallery">Photos</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="https://wa.me/08861690058?text=Hi%20Eva%20Physiotherapy%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment%20%2F%20inquire." target="_blank" rel="noopener" class="btn btn-whatsapp" style="background:#16a34a;color:#fff;" data-section="hero" data-element="@hero.cta" data-label="WhatsApp Booking CTA">Book Your Session</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" data-section="hero" data-element="@hero" data-label="Hero Section">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div style="display:inline-flex;padding:6px 14px;border-radius:999px;font-size:0.8rem;font-weight:600;background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary);margin-bottom:18px;" data-section="hero" data-element="@hero.badge">Trusted Pain Relief</div>
+          <h1 data-section="hero" data-element="@hero.headline">Eva Physiotherapy Clinic</h1>
+          <p style="font-size:1.12rem;opacity:0.82;margin-bottom:28px;max-width:560px;" data-section="hero" data-element="@hero.tagline">Targeted physiotherapy that eases pain in days, not weeks.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="https://wa.me/08861690058?text=Hi%20Eva%20Physiotherapy%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment%20%2F%20inquire." target="_blank" rel="noopener" class="btn btn-whatsapp" style="background:#16a34a;color:#fff;" data-section="hero" data-element="@hero.cta" data-label="WhatsApp Booking CTA">Book Your Session</a>
+            <a href="tel:088616 90058" class="btn btn-secondary" data-section="hero" data-element="@hero.secondaryCta">Call 088616 90058</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;" class="reveal visible">
+          <img class="hero-media tilt-3d" src="./assets/photo-4.jpg" alt="Eva Physiotherapy Clinic" style="width:100%;height:340px;object-fit:cover;border-radius:20px;box-shadow:0 24px 55px -20px rgba(15,23,42,0.35);" data-section="hero" data-element="@hero.photo" data-label="Hero Business Photo" />
+          <div class="card tilt-3d" data-section="hero" data-element="@hero.trustCard">
+            <div style="display:flex;align-items:baseline;gap:14px;">
+              <div style="font-size:2.4rem;font-weight:800;">4.9</div>
+              <div>
+                <div style="color:#f59e0b;letter-spacing:2px;">★★★★★</div>
+                <div style="font-size:0.86rem;opacity:0.75;"><strong>350+</strong> Google Reviews</div>
+              </div>
+            </div>
+            <div style="margin-top:10px;font-size:0.86rem;opacity:0.78;">Trinity Towers, 4th Floor, SDR Towers ( formerly, 8, ITPL Main Rd, Prasanth Extension, Whitefield, Bengaluru, Karnataka 560066</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="padding:84px 0;" data-section="services" data-element="@services"><div class="container"><div style="margin-bottom:36px;"><div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary);margin-bottom:6px;">What We Offer</div><h2 style="font-size:clamp(1.65rem,2.8vw,2.25rem);" data-section="services" data-element="@services.title">Our Expert Treatments</h2></div><div class="two-col" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;"><div class="card tilt-3d reveal" style="transition-delay:0ms" data-section="services" data-element="@services.card-0" data-label="Service 1: Back Pain Therapy">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);padding:4px 10px;border-radius:8px;">01</span>
+                <span style="font-size:0.76rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);padding:4px 10px;border-radius:999px;">₹1,500/session</span>
+              </div>
+              <h3 style="font-size:1.12rem;margin-bottom:8px;" data-section="services" data-element="@services.card-0.title">Back Pain Therapy</h3>
+              <p style="font-size:0.92rem;opacity:0.78;" data-section="services" data-element="@services.card-0.description">Focused manual therapy and guided stretches that reduced mid‑ and upper‑back pain for many patients within five days.</p>
+            </div><div class="card tilt-3d reveal" style="transition-delay:70ms" data-section="services" data-element="@services.card-1" data-label="Service 2: Shoulder Rehabilitation">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);padding:4px 10px;border-radius:8px;">02</span>
+                <span style="font-size:0.76rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);padding:4px 10px;border-radius:999px;">₹1,800/7‑sessions</span>
+              </div>
+              <h3 style="font-size:1.12rem;margin-bottom:8px;" data-section="services" data-element="@services.card-1.title">Shoulder Rehabilitation</h3>
+              <p style="font-size:0.92rem;opacity:0.78;" data-section="services" data-element="@services.card-1.description">Seven‑session program that stabilizes shoulder pain and restores range of motion, as praised by clients with months‑long discomfort.</p>
+            </div><div class="card tilt-3d reveal" style="transition-delay:140ms" data-section="services" data-element="@services.card-2" data-label="Service 3: Sports Injury Recovery">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);padding:4px 10px;border-radius:8px;">03</span>
+                <span style="font-size:0.76rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);padding:4px 10px;border-radius:999px;">₹2,200/package</span>
+              </div>
+              <h3 style="font-size:1.12rem;margin-bottom:8px;" data-section="services" data-element="@services.card-2.title">Sports Injury Recovery</h3>
+              <p style="font-size:0.92rem;opacity:0.78;" data-section="services" data-element="@services.card-2.description">Tailored protocols for athletes, combining physiotherapy, strength training, and injury‑specific drills to get you back in the game faster.</p>
+            </div><div class="card tilt-3d reveal" style="transition-delay:210ms" data-section="services" data-element="@services.card-3" data-label="Service 4: Postural Correction &amp; Exercise Guidance">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,transparent);padding:4px 10px;border-radius:8px;">04</span>
+                <span style="font-size:0.76rem;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);padding:4px 10px;border-radius:999px;">₹1,200/plan</span>
+              </div>
+              <h3 style="font-size:1.12rem;margin-bottom:8px;" data-section="services" data-element="@services.card-3.title">Postural Correction &amp; Exercise Guidance</h3>
+              <p style="font-size:0.92rem;opacity:0.78;" data-section="services" data-element="@services.card-3.description">Personalized assessments and daily‑life exercise plans that address root causes of pain and improve posture long‑term.</p>
+            </div></div></div></section>
+
+    <section id="gallery" style="padding:84px 0;" data-section="gallery" data-element="@gallery" data-label="Photo Gallery Section">
+          <div class="container" style="max-width:1160px;margin:0 auto;padding:0 24px;">
+            <div style="margin-bottom:34px;">
+              <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary);margin-bottom:6px;">Real Google Maps Photos</div>
+              <h2 style="font-size:clamp(1.65rem,2.8vw,2.25rem);">Inside Eva Physiotherapy Clinic</h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
+              <div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-0.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-0" data-label="Gallery Photo 1">
+                    <img src="./assets/photo-0.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-1.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-1" data-label="Gallery Photo 2">
+                    <img src="./assets/photo-1.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-10.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-2" data-label="Gallery Photo 3">
+                    <img src="./assets/photo-10.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-11.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-3" data-label="Gallery Photo 4">
+                    <img src="./assets/photo-11.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-2.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-4" data-label="Gallery Photo 5">
+                    <img src="./assets/photo-2.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-3.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-5" data-label="Gallery Photo 6">
+                    <img src="./assets/photo-3.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-4.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-6" data-label="Gallery Photo 7">
+                    <img src="./assets/photo-4.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-5.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-7" data-label="Gallery Photo 8">
+                    <img src="./assets/photo-5.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-6.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-8" data-label="Gallery Photo 9">
+                    <img src="./assets/photo-6.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-7.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-9" data-label="Gallery Photo 10">
+                    <img src="./assets/photo-7.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-8.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-10" data-label="Gallery Photo 11">
+                    <img src="./assets/photo-8.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div><div class="tilt-3d reveal" onclick="openLightbox('./assets/photo-9.jpg')" style="position:relative;border-radius:18px;overflow:hidden;height:230px;cursor:pointer;border:1px solid rgba(148,163,184,0.25);box-shadow:0 14px 32px -18px rgba(15,23,42,0.25);" data-section="gallery" data-element="@gallery.photo-11" data-label="Gallery Photo 12">
+                    <img src="./assets/photo-9.jpg" alt="Eva Physiotherapy Clinic" loading="lazy" style="width:100%;height:100%;object-fit:cover;transition:transform 0.45s ease;" />
+                    
+                  </div>
+            </div>
+          </div>
+        </section>
+
+    <section id="about" style="padding:84px 0;background:var(--surface);" data-section="about" data-element="@about">
+      <div class="container">
+        <div class="card two-col reveal" style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:32px;align-items:center;padding:38px;">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary);margin-bottom:6px;">About Eva Physiotherapy Clinic</div>
+            <h2 style="font-size:1.85rem;margin-bottom:14px;" data-section="about" data-element="@about.heading">Physiotherapy Center Excellence</h2>
+            <p style="opacity:0.78;" data-section="about" data-element="@about.description">With a 4.9 rating and over 350 satisfied clients, Eva Physiotherapy Clinic blends thorough assessments with customized exercise plans. Dr. Zayan, Dr. Ekta, and Dr. Saraswathi lead a team that turns chronic back, shoulder, and sports injuries into stories of rapid recovery.</p>
+          </div>
+          <div><img class="about-photo tilt-3d" src="./assets/photo-1.jpg" alt="Inside Eva Physiotherapy Clinic" style="width:100%;height:280px;object-fit:cover;border-radius:16px;margin-bottom:16px;box-shadow:0 18px 40px -22px rgba(15,23,42,0.28);" data-section="about" data-element="@about.photo" data-label="About Section Photo" /></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="reviews" style="padding:84px 0;" data-section="reviews" data-element="@reviews" data-label="Customer Reviews Section">
+          <div class="container" style="max-width:1160px;margin:0 auto;padding:0 24px;">
+            <div style="margin-bottom:36px;">
+              <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary);margin-bottom:6px;">Verified Google Maps Feedback</div>
+              <h2 style="font-size:clamp(1.65rem,2.8vw,2.25rem);">Verified Customer Stories</h2>
+              <p style="opacity:0.75;margin-top:6px;">Rated 4.9★ across 350+ Google reviews.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;">
+              <div class="card tilt-3d reveal" style="transition-delay:0ms" data-section="reviews" data-element="@reviews.card-0" data-label="Review 1 (Radheshyam Nayak)">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <span style="color:#f59e0b;letter-spacing:2px;">★★★★★</span>
+                      <span style="font-size:0.75rem;opacity:0.7;padding:3px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);">a week ago</span>
+                    </div>
+                    <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.6;">"I am really satisfied with the physiotherapy treatment. Noticed significant reduction in my mid and upper back pain within 5 days. Always assessing my condition, providing the right support, and guiding me with exercises for everyday …"</p>
+                    <div style="border-top:1px solid rgba(148,163,184,0.2);padding-top:10px;">
+                      <div style="font-weight:700;font-size:0.88rem;">Radheshyam Nayak</div>
+                      <div style="font-size:0.75rem;opacity:0.65;">4 reviews</div>
+                    </div>
+                  </div><div class="card tilt-3d reveal" style="transition-delay:65ms" data-section="reviews" data-element="@reviews.card-1" data-label="Review 2 (Pradeep K)">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <span style="color:#f59e0b;letter-spacing:2px;">★★★★★</span>
+                      <span style="font-size:0.75rem;opacity:0.7;padding:3px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);">2 months ago</span>
+                    </div>
+                    <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.6;">"I took physiotherapy at Eva Physiotherapy Clinic for right shoulder pain that I had been experiencing for several months. I completed 7 sessions and saw remarkable improvement — my pain has stabilized, …"</p>
+                    <div style="border-top:1px solid rgba(148,163,184,0.2);padding-top:10px;">
+                      <div style="font-weight:700;font-size:0.88rem;">Pradeep K</div>
+                      <div style="font-size:0.75rem;opacity:0.65;">10 reviews · 3 photos</div>
+                    </div>
+                  </div><div class="card tilt-3d reveal" style="transition-delay:130ms" data-section="reviews" data-element="@reviews.card-2" data-label="Review 3 (Tapan Rath)">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <span style="color:#f59e0b;letter-spacing:2px;">★★★★★</span>
+                      <span style="font-size:0.75rem;opacity:0.7;padding:3px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);">7 months ago</span>
+                    </div>
+                    <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.6;">"I am so much satisfied with the Physiotherapy that has been offered here. They really understand your pain points and suggest you the best. Special thanks to Dr. Zayan, Dr. Ekta &amp; Dr. Saraswathi for taking good care of their each and every …"</p>
+                    <div style="border-top:1px solid rgba(148,163,184,0.2);padding-top:10px;">
+                      <div style="font-weight:700;font-size:0.88rem;">Tapan Rath</div>
+                      <div style="font-size:0.75rem;opacity:0.65;">Local Guide · 8 reviews · 16 photos</div>
+                    </div>
+                  </div><div class="card tilt-3d reveal" style="transition-delay:195ms" data-section="reviews" data-element="@reviews.card-3" data-label="Review 4 (Brealwin Dsouza)">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <span style="color:#f59e0b;letter-spacing:2px;">★★★★★</span>
+                      <span style="font-size:0.75rem;opacity:0.7;padding:3px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);">3 months ago</span>
+                    </div>
+                    <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.6;">"I started physiotherapy with Dr. Stebin after my Latarjet surgery, and I am extremely happy with the care and guidance I have received. Dr. Stebin is very knowledgeable, patient, and professional, especially when it comes to post-operative …"</p>
+                    <div style="border-top:1px solid rgba(148,163,184,0.2);padding-top:10px;">
+                      <div style="font-weight:700;font-size:0.88rem;">Brealwin Dsouza</div>
+                      <div style="font-size:0.75rem;opacity:0.65;">7 reviews · 4 photos</div>
+                    </div>
+                  </div><div class="card tilt-3d reveal" style="transition-delay:260ms" data-section="reviews" data-element="@reviews.card-4" data-label="Review 5 (Prasad Desai)">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                      <span style="color:#f59e0b;letter-spacing:2px;">★★★★★</span>
+                      <span style="font-size:0.75rem;opacity:0.7;padding:3px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.3);">a month ago</span>
+                    </div>
+                    <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.6;">"I had a very good experience with Dr. Stebin. He is very professional, friendly, and knowledgeable. He explains the treatment clearly and gives proper guidance throughout the physiotherapy sessions. The care, patience, and personal …"</p>
+                    <div style="border-top:1px solid rgba(148,163,184,0.2);padding-top:10px;">
+                      <div style="font-weight:700;font-size:0.88rem;">Prasad Desai</div>
+                      <div style="font-size:0.75rem;opacity:0.65;">1 review</div>
+                    </div>
+                  </div>
+            </div>
+          </div>
+        </section>
+
+    <section id="faq" style="padding:84px 0;" data-section="faq" data-element="@faq"><div class="container" style="max-width:820px;"><div style="margin-bottom:32px;"><div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary);margin-bottom:6px;">Grounded Answers</div><h2 style="font-size:clamp(1.65rem,2.8vw,2.25rem);">Frequently Asked Questions</h2></div><details class="faq-item reveal" open style="background:rgba(255,255,255,0.9);border:1px solid rgba(148,163,184,0.28);border-radius:14px;padding:18px 22px;margin-bottom:12px;" data-section="faq" data-element="@faq.item-0">
+              <summary style="font-weight:600;cursor:pointer;list-style:none;">How quickly can I expect to feel relief?</summary>
+              <p style="margin-top:10px;opacity:0.78;font-size:0.93rem;">Many clients report noticeable reduction in back or shoulder pain within five days of starting treatment, thanks to the clinic’s continuous assessment and tailored exercises.</p>
+            </details><details class="faq-item reveal"  style="background:rgba(255,255,255,0.9);border:1px solid rgba(148,163,184,0.28);border-radius:14px;padding:18px 22px;margin-bottom:12px;" data-section="faq" data-element="@faq.item-1">
+              <summary style="font-weight:600;cursor:pointer;list-style:none;">Do you treat chronic conditions as well as acute injuries?</summary>
+              <p style="margin-top:10px;opacity:0.78;font-size:0.93rem;">Yes. The team handles everything from long‑standing back pain to recent sports injuries, creating individualized programs for each case.</p>
+            </details><details class="faq-item reveal"  style="background:rgba(255,255,255,0.9);border:1px solid rgba(148,163,184,0.28);border-radius:14px;padding:18px 22px;margin-bottom:12px;" data-section="faq" data-element="@faq.item-2">
+              <summary style="font-weight:600;cursor:pointer;list-style:none;">Are the sessions personalized for my specific pain points?</summary>
+              <p style="margin-top:10px;opacity:0.78;font-size:0.93rem;">Absolutely. Therapists assess your condition at every visit, adjust techniques, and provide home‑exercise guidance that matches your unique needs.</p>
+            </details><details class="faq-item reveal"  style="background:rgba(255,255,255,0.9);border:1px solid rgba(148,163,184,0.28);border-radius:14px;padding:18px 22px;margin-bottom:12px;" data-section="faq" data-element="@faq.item-3">
+              <summary style="font-weight:600;cursor:pointer;list-style:none;">How do I schedule an appointment?</summary>
+              <p style="margin-top:10px;opacity:0.78;font-size:0.93rem;">You can book online through the clinic’s portal or call the front desk; slots are available throughout the week to fit busy schedules.</p>
+            </details></div></section>
+
+    <section id="contact" style="padding:84px 0;background:var(--surface);" data-section="contact" data-element="@contact">
+      <div class="container">
+        <div style="margin-bottom:34px;">
+          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--primary);margin-bottom:6px;">Visit or Connect</div>
+          <h2 style="font-size:clamp(1.65rem,2.8vw,2.25rem);">Location, Working Hours & Booking</h2>
+        </div>
+        <div class="two-col" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:28px;">
+          <div class="card" data-section="contact" data-element="@contact.info">
+            <div style="margin-bottom:16px;"><div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;opacity:0.6;margin-bottom:4px;">Address</div><div data-section="contact" data-element="@contact.address">Trinity Towers, 4th Floor, SDR Towers ( formerly, 8, ITPL Main Rd, Prasanth Extension, Whitefield, Bengaluru, Karnataka 560066</div></div>
+            <div style="margin-bottom:16px;"><div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;opacity:0.6;margin-bottom:4px;">Phone</div><a href="tel:088616 90058" style="color:var(--primary);font-weight:600;text-decoration:none;">088616 90058</a></div>
+            <div style="margin-bottom:14px;" data-section="contact" data-element="@contact.hours"><div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;opacity:0.6;margin-bottom:6px;">Working Hours (Mon – Sun)</div><table class="hours-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;"><tr style="border-bottom:1px dashed rgba(148,163,184,0.28);"><td style="padding:6px 0;font-weight:600;">Monday</td><td style="padding:6px 0;text-align:right;opacity:0.8;">8:30 AM – 2 PM, 4 – 8:30 PM</td></tr><tr style="border-bottom:1px dashed rgba(148,163,184,0.28);"><td style="padding:6px 0;font-weight:600;">Tuesday</td><td style="padding:6px 0;text-align:right;opacity:0.8;">8:30 AM – 2 PM, 4 – 8:30 PM</td></tr><tr style="border-bottom:1px dashed rgba(148,163,184,0.28);"><td style="padding:6px 0;font-weight:600;">Wednesday</td><td style="padding:6px 0;text-align:right;opacity:0.8;">8:30 AM – 2 PM, 4 – 8:30 PM</td></tr><tr style="border-bottom:1px dashed rgba(148,163,184,0.28);"><td style="padding:6px 0;font-weight:600;">Thursday</td><td style="padding:6px 0;text-align:right;opacity:0.8;">8:30 AM – 2 PM, 4 – 8:30 PM</td></tr><tr style="border-bottom:1px dashed rgba(148,163,184,0.28);"><td style="padding:6px 0;font-weight:600;">Friday</td><td style="padding:6px 0;text-align:right;opacity:0.8;">(Christmas Day): 8:30 AM – 2 PM, 4 – 8:30 PM</td></tr><tr style="border-bottom:1px dashed rgba(148,163,184,0.28);"><td style="padding:6px 0;font-weight:600;">Saturday</td><td style="padding:6px 0;text-align:right;opacity:0.8;">8:30 AM – 2 PM, 4 – 8:30 PM</td></tr><tr style="border-bottom:1px dashed rgba(148,163,184,0.28);"><td style="padding:6px 0;font-weight:600;">Sunday</td><td style="padding:6px 0;text-align:right;opacity:0.8;">9 AM – 3 PM</td></tr></table></div>
+            <iframe class="map-frame" style="width:100%;height:300px;border:0;border-radius:16px;margin-top:14px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Eva%20Physiotherapy%20Clinic%2C%20Trinity%20Towers%2C%204th%20Floor%2C%20SDR%20Towers%20(%20formerly%2C%208%2C%20ITPL%20Main%20Rd%2C%20Prasanth%20Extension%2C%20Whitefield%2C%20Bengaluru%2C%20Karnataka%20560066&t=&z=16&ie=UTF8&iwloc=B&output=embed" title="Pinpointed location of Eva Physiotherapy Clinic"></iframe>
+          </div>
+          <div class="card tilt-3d" data-section="contact" data-element="@contact.form" data-label="Inquiry Form">
+        <h3 style="margin-bottom:6px;">Send Instant WhatsApp Inquiry</h3>
+        <p style="opacity:0.72;font-size:0.9rem;margin-bottom:16px;">Opens WhatsApp directly with your pre-filled message.</p>
+        <form id="inquiryForm">
+          <input id="inqName" type="text" placeholder="Your Name" required style="width:100%;padding:12px 14px;border:1px solid rgba(148,163,184,0.35);border-radius:10px;font:inherit;margin-bottom:12px;background:transparent;color:inherit;" />
+          <input id="inqContact" type="text" placeholder="Your Phone or Email" required style="width:100%;padding:12px 14px;border:1px solid rgba(148,163,184,0.35);border-radius:10px;font:inherit;margin-bottom:12px;background:transparent;color:inherit;" />
+          <textarea id="inqMsg" rows="4" placeholder="How can we help?" required style="width:100%;padding:12px 14px;border:1px solid rgba(148,163,184,0.35);border-radius:10px;font:inherit;margin-bottom:12px;background:transparent;color:inherit;"></textarea>
+          <button type="submit" class="btn" style="width:100%;background:#16a34a;color:#fff;">
+            Send Inquiry via WhatsApp →
+          </button>
+          <div id="formStatus" style="margin-top:10px;font-size:0.88rem;color:var(--primary);font-weight:600;"></div>
+        </form>
+      </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="padding:36px 0;border-top:1px solid var(--border);font-size:0.88rem;opacity:0.78;" data-section="footer" data-element="@footer">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>© 2026 Eva Physiotherapy Clinic. All rights reserved.</div>
+      <a href="https://www.google.com/maps/place/Eva+Physiotherapy+Clinic/data=!4m7!3m6!1s0x3bae0fd525ef4d3b:0x77dae7c055bb4bba!8m2!3d12.9844841!4d77.7494146!16s%2Fg%2F11ygzmfkrm!19sChIJO03vJdUPrjsRuku7VcDn2nc?authuser=0&amp;hl=en&amp;g_ep=EgoyMDI2MTIwOS4wIJJjKgBIAVAD&amp;rclk=1" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:none;">Open on Google Maps →</a>
+    </div>
+  </footer>
+
+
+  <div id="lightbox" onclick="this.style.display='none'" style="position:fixed;inset:0;background:rgba(10,15,28,0.9);display:none;align-items:center;justify-content:center;z-index:99999;padding:24px;backdrop-filter:blur(8px);">
+    <img id="lightboxImg" src="" alt="Preview" style="max-width:92vw;max-height:88vh;border-radius:16px;box-shadow:0 28px 70px rgba(0,0,0,0.55);" />
+  </div>
+  <script>
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      if (lb && img) { img.src = src; lb.style.display = 'flex'; }
+    }
+
+    // Scroll reveal + 3D perspective tilt micro-interactions
+    (function() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+
+      document.querySelectorAll('.tilt-3d, .card').forEach((card) => {
+        card.style.transformStyle = 'preserve-3d';
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = 'perspective(900px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg) translateY(-3px)';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    })();
+
+    // Inquiry form (WhatsApp redirect or in-page confirmation)
+    (function() {
+      const form = document.getElementById('inquiryForm');
+      if (!form) return;
+      const useWa = true;
+      const waDigits = '08861690058';
+      const bizName = 'Eva Physiotherapy Clinic';
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('inqName')?.value || '';
+        const contact = document.getElementById('inqContact')?.value || '';
+        const msg = document.getElementById('inqMsg')?.value || '';
+        if (useWa && waDigits) {
+          const text = encodeURIComponent('Hi ' + bizName + ', my name is ' + name + ' (' + contact + '). ' + msg);
+          window.open('https://wa.me/' + waDigits + '?text=' + text, '_blank', 'noopener');
+          const st = document.getElementById('formStatus');
+          if (st) st.textContent = 'Opening WhatsApp with your inquiry...';
+        } else {
+          const st = document.getElementById('formStatus');
+          if (st) st.textContent = 'Thank you! Your inquiry has been noted.';
+          form.reset();
+        }
+      });
+    })();
+
+    // AI Studio Edit Mode element inspector bridge
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('studio') !== '1') return;
+      let editMode = false;
+      let selectedEl = null;
+
+      const hoverBox = document.createElement('div');
+      hoverBox.style.cssText = 'position:fixed;pointer-events:none;z-index:99998;border:2px dashed #2563eb;background:rgba(37,99,235,0.06);border-radius:8px;display:none;transition:all 80ms ease;';
+      const hoverTag = document.createElement('div');
+      hoverTag.style.cssText = 'position:absolute;top:-24px;left:0;background:#2563eb;color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.18);';
+      hoverBox.appendChild(hoverTag);
+      document.body.appendChild(hoverBox);
+
+      const selectBox = document.createElement('div');
+      selectBox.style.cssText = 'position:fixed;pointer-events:none;z-index:99999;border:2px solid #0f172a;background:rgba(15,23,42,0.05);border-radius:8px;display:none;';
+      const selectTag = document.createElement('div');
+      selectTag.style.cssText = 'position:absolute;top:-24px;left:0;background:#0f172a;color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;';
+      selectBox.appendChild(selectTag);
+      document.body.appendChild(selectBox);
+
+      function positionBox(box, tagEl, target) {
+        if (!target) { box.style.display = 'none'; return; }
+        const r = target.getBoundingClientRect();
+        box.style.display = 'block';
+        box.style.top = r.top + 'px';
+        box.style.left = r.left + 'px';
+        box.style.width = r.width + 'px';
+        box.style.height = r.height + 'px';
+        tagEl.textContent = target.getAttribute('data-element') || target.getAttribute('data-section') || '';
+      }
+
+      window.addEventListener('message', function(e) {
+        if (!e.data) return;
+        if (e.data.type === 'STUDIO_SET_EDIT_MODE') {
+          editMode = Boolean(e.data.enabled);
+          if (!editMode) { hoverBox.style.display = 'none'; selectBox.style.display = 'none'; selectedEl = null; }
+        }
+        if (e.data.type === 'STUDIO_CLEAR_SELECTION') {
+          selectedEl = null; selectBox.style.display = 'none';
+        }
+      });
+
+      document.addEventListener('mousemove', function(e) {
+        if (!editMode) return;
+        const target = e.target.closest('[data-element]');
+        if (!target || target === selectedEl) { hoverBox.style.display = 'none'; return; }
+        positionBox(hoverBox, hoverTag, target);
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!editMode) return;
+        const target = e.target.closest('[data-element]');
+        if (!target) return;
+        e.preventDefault(); e.stopPropagation();
+        selectedEl = target;
+        hoverBox.style.display = 'none';
+        positionBox(selectBox, selectTag, target);
+        window.parent.postMessage({
+          type: 'STUDIO_ELEMENT_SELECTED',
+          tag: target.getAttribute('data-element'),
+          section: target.getAttribute('data-section'),
+          label: target.getAttribute('data-label') || target.getAttribute('data-element'),
+          snippet: (target.textContent || '').trim().slice(0, 140),
+        }, '*');
+      }, true);
+
+      window.addEventListener('scroll', function() {
+        if (editMode && selectedEl) positionBox(selectBox, selectTag, selectedEl);
+      }, { passive: true });
+    })();
+  </script>
+
+<!-- Zero-Ban Interactive Owner Preview Concierge (Only visible when ?preview=1 is in URL) -->
+<div id="owner-concierge-root" style="display:none;font-family:Inter,-apple-system,sans-serif;">
+  <button id="concierge-fab" style="position:fixed;right:20px;bottom:20px;z-index:99990;display:flex;align-items:center;gap:10px;background:#0f172a;color:#fff;border:none;border-radius:999px;padding:13px 20px;font-weight:700;font-size:13.5px;box-shadow:0 16px 36px rgba(15,23,42,0.38);cursor:pointer;">
+    <span style="width:9px;height:9px;border-radius:50%;background:#22c55e;"></span>
+    <span>Like this preview? Respond here</span>
+  </button>
+
+  <div id="concierge-panel" style="display:none;position:fixed;right:20px;bottom:78px;z-index:99991;width:360px;max-width:calc(100vw - 32px);background:#fff;color:#0f172a;border-radius:20px;border:1px solid #e2e8f0;box-shadow:0 24px 60px rgba(15,23,42,0.28);overflow:hidden;">
+    <div style="background:#0f172a;color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-weight:700;font-size:14px;">Preview Concierge · Eva Physiotherapy Clinic</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Private owner preview · We handle full launch for you</div>
+      </div>
+      <button id="concierge-close" style="background:transparent;border:none;color:#cbd5e1;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+
+    <div id="concierge-body" style="padding:16px;max-height:420px;overflow-y:auto;font-size:13px;line-height:1.5;">
+      <div style="background:#f1f5f9;border-radius:14px;padding:12px 14px;margin-bottom:12px;">
+        Hi! 👋 This is a private website preview crafted specifically for <strong>Eva Physiotherapy Clinic</strong> to help you get more Google & WhatsApp bookings.<br/><br/>
+        How would you like to proceed?
+      </div>
+      <div id="concierge-step1" style="display:flex;flex-direction:column;gap:8px;">
+        <button data-choice="go-live" class="c-opt" style="text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-weight:600;cursor:pointer;">1. Love it — I want to go live!</button>
+        <button data-choice="edits" class="c-opt" style="text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#0f172a;font-weight:600;cursor:pointer;">2. Looks great, need a few tweaks first</button>
+        <button data-choice="pricing" class="c-opt" style="text-align:left;padding:11px 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;color:#0f172a;font-weight:600;cursor:pointer;">3. Tell me about hosting & custom domain options</button>
+      </div>
+      <div id="concierge-step2" style="display:none;margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('preview') !== '1') return;
+  const root = document.getElementById('owner-concierge-root');
+  const fab = document.getElementById('concierge-fab');
+  const panel = document.getElementById('concierge-panel');
+  const closeBtn = document.getElementById('concierge-close');
+  const step2 = document.getElementById('concierge-step2');
+  const agencyWa = '';
+  const biz = 'Eva Physiotherapy Clinic';
+  if (!root) return;
+  root.style.display = 'block';
+  fab.onclick = () => { panel.style.display = panel.style.display === 'none' ? 'block' : 'none'; };
+  closeBtn.onclick = () => { panel.style.display = 'none'; };
+
+  function buildSendBox(summaryPrefix) {
+    return '<div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">'
+      + '<textarea id="c-notes" rows="3" placeholder="Optional: preferred domain name or requested changes..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:12.5px;"></textarea>'
+      + (agencyWa
+          ? '<button id="c-send-wa" style="background:#16a34a;color:#fff;border:none;border-radius:10px;padding:11px;font-weight:700;cursor:pointer;">Send Response via WhatsApp →</button>'
+          : '')
+      + '<button id="c-copy-resp" style="background:#0f172a;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:600;cursor:pointer;">Copy Formatted Response</button>'
+      + '<div id="c-status" style="font-size:12px;color:#16a34a;font-weight:600;"></div>'
+      + '</div>';
+  }
+
+  function wireSend(getSummary) {
+    const waBtn = document.getElementById('c-send-wa');
+    const cpBtn = document.getElementById('c-copy-resp');
+    const st = document.getElementById('c-status');
+    if (waBtn) waBtn.onclick = () => {
+      const msg = getSummary();
+      window.open('https://wa.me/' + agencyWa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      if (st) st.textContent = 'Opening WhatsApp...';
+    };
+    if (cpBtn) cpBtn.onclick = () => {
+      navigator.clipboard?.writeText(getSummary());
+      if (st) st.textContent = 'Copied! Paste and send it back to us.';
+    };
+  }
+
+  document.querySelectorAll('.c-opt').forEach((btn) => {
+    btn.onclick = () => {
+      const choice = btn.getAttribute('data-choice');
+      step2.style.display = 'block';
+      if (choice === 'go-live') {
+        step2.innerHTML = '<div style="font-weight:700;margin-bottom:8px;">Choose your preferred launch plan:</div>'
+          + '<label style="display:block;padding:9px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;cursor:pointer;"><input type="radio" name="cplan" value="Free Hosting Subdomain (₹0/yr hosting)" checked /> <strong>Free Hosting</strong> (₹0/yr hosting, fast HTTPS)</label>'
+          + '<label style="display:block;padding:9px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;cursor:pointer;"><input type="radio" name="cplan" value="Custom .in Domain (~₹649/yr + setup)" /> <strong>Custom .in Domain</strong> (~₹649/yr + managed setup)</label>'
+          + '<label style="display:block;padding:9px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;cursor:pointer;"><input type="radio" name="cplan" value="Custom .com Domain (~₹999/yr + setup)" /> <strong>Custom .com Domain</strong> (~₹999/yr + managed setup)</label>'
+          + '<div style="font-size:11px;color:#64748b;margin-bottom:4px;">Note: Our team reviews & publishes everything for you.</div>'
+          + buildSendBox();
+        wireSend(() => {
+          const plan = document.querySelector('input[name="cplan"]:checked')?.value || 'Free Hosting';
+          const notes = document.getElementById('c-notes')?.value?.trim() || 'None';
+          return 'Hi! I reviewed the website preview for ' + biz + '. I would like to GO LIVE with: ' + plan + '. Notes/Domain preference: ' + notes;
+        });
+      } else if (choice === 'edits') {
+        step2.innerHTML = '<div style="font-weight:700;margin-bottom:6px;">Tell us what you would like updated:</div>' + buildSendBox();
+        wireSend(() => {
+          const notes = document.getElementById('c-notes')?.value?.trim() || 'Please call me to discuss edits.';
+          return 'Hi! I reviewed the website preview for ' + biz + ' and would like a few edits before going live: ' + notes;
+        });
+      } else {
+        step2.innerHTML = '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:12px;margin-bottom:8px;">'
+          + '<strong>Hosting & Domain Guide (INR):</strong><br/>'
+          + '• <strong>Free Hosting:</strong> ₹0/year on GitHub/Cloudflare Pages with free SSL.<br/>'
+          + '• <strong>Custom .in Domain:</strong> ~₹649/yr registration.<br/>'
+          + '• <strong>Custom .com Domain:</strong> ~₹999/yr registration.<br/>'
+          + '• Full setup & updates handled completely by us!'
+          + '</div>' + buildSendBox();
+        wireSend(() => {
+          const notes = document.getElementById('c-notes')?.value?.trim() || 'Please share the full quote for our custom domain.';
+          return 'Hi! I saw the preview for ' + biz + ' and have a question about hosting/domains: ' + notes;
+        });
+      }
+    };
+  });
+})();
+</script>
+</body>
+</html>
