@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME FITNESS CLUB</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#903018;
+  --accent:#303018;
+  --surface:#f5f7ff;
+  --bg:#ffffff;
+  --ink:#222222;
+  --muted:#777777;
+  --border:#e0e0e0;
+  --radius:8px;
+  --gradient-dark:rgba(10,15,24,0.82);
+  --gradient-light:rgba(10,15,24,0.28);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family: 'Inter', sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+}
+h1,h2,h3,h4{
+  font-family: 'Playfair Display', serif;
+  line-height:1.2;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;border:none;background:none;font:inherit;}
+.container{
+  padding-inline:clamp(20px,4vw,44px);
+  max-width:1200px;
+  margin-inline:auto;
+}
+nav{
+  position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0.8rem 0;
+}
+nav .brand{font-size:1.5rem;font-weight:600;color:var(--primary);}
+nav ul{list-style:none;display:flex;gap:1.5rem;}
+nav ul li a{font-weight:500;color:var(--ink);transition:color .2s;}
+nav ul li a:hover{color:var(--primary);}
+nav .cta{background:var(--primary);color:#fff;padding:0.5rem 1rem;border-radius:var(--radius);font-weight:600;}
+nav .hamburger{display:none;flex-direction:column;gap:4px;width:24px;}
+nav .hamburger span{height:2px;background:var(--ink);border-radius:1px;}
+@media(max-width:768px){
+  nav ul{display:none;}
+  nav .cta{display:none;}
+  nav .hamburger{display:flex;}
+}
+.drawer{
+  position:fixed;top:0;right:-100%;width:250px;height:100vh;background:var(--bg);box-shadow:-2px 0 8px rgba(0,0,0,0.1);transition:right .3s;
+  padding:2rem 1rem;z-index:999;
+}
+.drawer.open{right:0;}
+.drawer ul{list-style:none;display:flex;flex-direction:column;gap:1rem;}
+.drawer a{color:var(--ink);font-weight:500;}
+.drawer .close{margin-bottom:2rem;font-size:1.2rem;cursor:pointer;}
+.hero{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+}
+.hero img{object-fit:cover;width:100%;height:100%;}
+.hero .overlay{
+  position:absolute;inset:0;background:linear-gradient(to bottom,var(--gradient-dark),var(--gradient-light));
+}
+.hero .content{
+  position:relative;z-index:2;padding:4rem 2rem;display:flex;flex-direction:column;justify-content:center;
+}
+.hero .badge{
+  background:var(--primary);color:#fff;padding:0.3rem 0.6rem;border-radius:var(--radius);font-size:0.9rem;margin-bottom:0.5rem;display:inline-flex;align-items:center;gap:0.4rem;
+}
+.hero .badge svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);color:#fff;margin-bottom:0.5rem;}
+.hero p{font-size:clamp(1rem,2.5vw,1.2rem);color:#fff;margin-bottom:1rem;}
+.hero .actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.hero .actions a{
+  display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1rem;border-radius:var(--radius);
+  font-weight:600;transition:transform .2s;
+}
+.hero .actions a.primary{background:var(--primary);color:#fff;}
+.hero .actions a.secondary{background:var(--accent);color:#fff;}
+.hero .actions a:hover{transform:translateY(-2px);}
+section{padding:4rem 0;}
+section .section-header{text-align:center;margin-bottom:2rem;}
+section .section-header h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:0.5rem;color:var(--primary);}
+section .section-header p{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);}
+.cards{display:grid;gap:2rem;}
+@media(min-width:768px){
+  .cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+}
+.card{
+  background:var(--surface);border-radius:var(--radius);padding:1.5rem;box-shadow:0 2px 6px rgba(0,0,0,0.05);transition:transform .2s;
+}
+.card:hover{transform:translateY(-4px);}
+.card h3{font-size:1.4rem;color:var(--primary);margin-bottom:0.5rem;}
+.card .tag{font-size:0.9rem;color:var(--accent);margin-bottom:0.5rem;}
+.process{display:grid;gap:2rem;}
+@media(min-width:768px){
+  .process{grid-template-columns:repeat(4,1fr);}
+}
+.process-step{
+  text-align:center;padding:1rem;background:var(--surface);border-radius:var(--radius);
+}
+.process-step .num{font-size:1.5rem;font-weight:600;color:var(--primary);margin-bottom:0.5rem;}
+.gallery{display:grid;gap:0.5rem;}
+@media(min-width:600px){
+  .gallery{grid-template-columns:repeat(3,1fr);}
+}
+.gallery img{cursor:pointer;transition:opacity .2s;}
+.gallery img:hover{opacity:.9;}
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:1000;
+}
+.lightbox img{max-width:90vw;max-height:90vh;}
+.lightbox.active{display:flex;}
+.reviews{display:grid;gap:2rem;}
+@media(min-width:768px){
+  .reviews{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+}
+.review{background:var(--surface);padding:1.5rem;border-radius:var(--radius);box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+.review .stars{display:flex;gap:2px;margin-bottom:0.5rem;}
+.review .stars svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:currentColor;}
+.review .author{font-weight:600;color:var(--primary);margin-bottom:0.3rem;}
+.review .meta{font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem;}
+.faq details{background:var(--surface);margin-bottom:0.5rem;padding:1rem;border-radius:var(--radius);}
+.faq summary{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.faq summary::after{content:"▾";font-size:0.8rem;transition:transform .2s;}
+.faq[open] summary::after{transform:rotate(180deg);}
+.contact .info{display:grid;gap:1rem;margin-bottom:2rem;}
+@media(min-width:768px){
+  .contact .info{grid-template-columns:2fr 1fr;}
+}
+.map{width:100%;height:300px;border:0;border-radius:var(--radius);overflow:hidden;}
+form{display:flex;flex-direction:column;gap:1rem;background:var(--surface);padding:2rem;border-radius:var(--radius);}
+form input,form textarea{padding:0.6rem;border:1px solid var(--border);border-radius:var(--radius);font:inherit;width:100%;}
+form button{background:var(--primary);color:#fff;padding:0.7rem 1rem;border-radius:var(--radius);font-weight:600;}
+footer{background:var(--accent);color:#fff;padding:2rem 0;text-align:center;font-size:0.9rem;}
+footer a{color:#fff;}
+.sticky-bottom{
+  position:fixed;bottom:0;left:0;right:0;background:var(--primary);display:flex;justify-content:center;gap:1rem;padding:0.5rem;z-index:999;
+}
+.sticky-bottom a{color:#fff;font-weight:600;display:flex;align-items:center;gap:0.4rem;}
+@media(min-width:769px){.sticky-bottom{display:none;}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s ease-out;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+<style id="studio-live-tokens">
+    :root { --primary: #903018; --accent: #303018; --surface: #f5f7ff; --bg: #ffffff; }
+    html, body { overflow-x: hidden; }
+    a svg, button svg, .btn svg { width: 18px; height: 18px; max-width: 22px; max-height: 22px; flex-shrink: 0; }
+    nav ul, header ul, footer ul { list-style: none; }
+    img { max-width: 100%; }
+    @media (max-width: 768px) {
+      .hero-grid, .hero-bento, .bento-grid, .hero-inner { grid-template-columns: 1fr !important; flex-direction: column !important; }
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav data-section="navbar" data-element="navbar">
+  <div class="brand" data-element="navbar.brand" data-bind="businessName">PRIME FITNESS CLUB</div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/917411784815?text=Hi%20PRIME%20FITNESS%20CLUB%2C%20I%20would%20like%20to%20book%20a%20session" class="cta" data-element="navbar.cta">Book a Session</a>
+  <div class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></div>
+</nav>
+<div class="drawer" id="mobileDrawer">
+  <div class="close" id="drawerClose">✕</div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<!-- Hero -->
+<section class="hero" data-section="hero" data-element="hero">
+  <img src="./assets/photo-0.jpg" alt="Gym interior">
+  <div class="overlay"></div>
+  <div class="content">
+    <div class="badge" data-element="hero.badge">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L17.18 22 12 18.54 6.82 22 8 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+      Fitness · Marathahalli
+    </div>
+    <h1 data-element="hero.headline">Elevate Your Strength in Marathahalli</h1>
+    <p data-element="hero.tagline">Open from sunrise to late night, PRIME FITNESS CLUB offers a spacious gym, a wide range of equipment and dedicated trainers like Alwin and Ravi Kumar, who are praised for their supportive, multilingual coaching.</p>
+    <div class="actions">
+      <a href="https://wa.me/917411784815?text=Hi%20PRIME%20FITNESS%20CLUB%2C%20I%20would%20like%20to%20book%20a%20session" class="primary" data-element="hero.cta"><svg viewBox="0 0 24 24" fill="none"><path d="M20 2L4 12l5 2 5 5 2-5 8-16z"/></svg>Book a Session via WhatsApp</a>
+      <a href="tel:07411784815" class="secondary"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h12v20H6z"/></svg>Call Us Directly</a>
+      <span class="badge" style="background:#fff;color:#000;margin-top:0.5rem;"><span data-live-hours-status></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="reveal" data-section="services" data-element="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Fitness Offerings</h2>
+      <p>Tailored facilities and coaching for every goal</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Personal Training</h3>
+        <div class="tag">One‑on‑One Coaching</div>
+        <p>Work directly with experienced trainers such as Alwin or Ravi Kumar who adapt workouts to your needs.</p>
+      </div>
+      <div class="card">
+        <h3>Strength &amp; Cardio Equipment</h3>
+        <div class="tag">Full‑Gym Access</div>
+        <p>Access a wide selection of machines, free weights and cardio stations maintained for safety and performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="reveal" data-section="process" data-element="process">
+  <div class="container">
+    <div class="section-header">
+      <h2>Your Workout Journey</h2>
+    </div>
+    <div class="process">
+      <div class="process-step">
+        <div class="num">01</div>
+        <h4>Check‑In</h4>
+        <p>Arrive, sign in at the front desk and get a locker key.</p>
+      </div>
+      <div class="process-step">
+        <div class="num">02</div>
+        <h4>Trainer Consultation</h4>
+        <p>Meet a trainer—many members recommend Alwin or Ravi Kumar—for a quick goal review.</p>
+      </div>
+      <div class="process-step">
+        <div class="num">03</div>
+        <h4>Train</h4>
+        <p>Use the well‑maintained strength and cardio zones for a personalized workout.</p>
+      </div>
+      <div class="process-step">
+        <div class="num">04</div>
+        <h4>Cool‑Down &amp; Feedback</h4>
+        <p>Finish with stretching, log your session and share any feedback with staff.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="reveal" data-section="gallery" data-element="gallery">
+  <div class="container">
+    <div class="section-header">
+      <h2>Gallery</h2>
+    </div>
+    <div class="gallery">
+      <img src="./assets/photo-0.jpg" alt="" onclick="openLightbox('./assets/photo-0.jpg')">
+      <img src="./assets/photo-1.jpg" alt="" onclick="openLightbox('./assets/photo-1.jpg')">
+      <img src="./assets/photo-10.jpg" alt="" onclick="openLightbox('./assets/photo-10.jpg')">
+      <img src="./assets/photo-11.jpg" alt="" onclick="openLightbox('./assets/photo-11.jpg')">
+      <img src="./assets/photo-2.jpg" alt="" onclick="openLightbox('./assets/photo-2.jpg')">
+      <img src="./assets/photo-3.jpg" alt="" onclick="openLightbox('./assets/photo-3.jpg')">
+      <img src="./assets/photo-4.jpg" alt="" onclick="openLightbox('./assets/photo-4.jpg')">
+      <img src="./assets/photo-5.jpg" alt="" onclick="openLightbox('./assets/photo-5.jpg')">
+      <img src="./assets/photo-6.jpg" alt="" onclick="openLightbox('./assets/photo-6.jpg')">
+      <img src="./assets/photo-7.jpg" alt="" onclick="openLightbox('./assets/photo-7.jpg')">
+      <img src="./assets/photo-8.jpg" alt="" onclick="openLightbox('./assets/photo-8.jpg')">
+      <img src="./assets/photo-9.jpg" alt="" onclick="openLightbox('./assets/photo-9.jpg')">
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <img src="" alt="">
+</div>
+
+<!-- About -->
+<section id="about" class="reveal" data-section="about" data-element="about">
+  <div class="container">
+    <div class="section-header">
+      <h2>About PRIME FITNESS CLUB</h2>
+    </div>
+    <div style="display:grid;gap:2rem;align-items:center;">
+      <div>
+        <p data-bind="description">Located on the 2nd floor of VTR Plaza in Marathahalli, our gym welcomes members from 5:30 AM and again from 4 PM daily. Guests consistently commend the variety of equipment and the attentive, experienced trainers who make each session effective.</p>
+      </div>
+      <div><img src="./assets/photo-1.jpg" alt="About image"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="reveal" data-section="reviews" data-element="reviews">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Members Say</h2>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <div class="author">sunil k</div>
+        <div class="meta">Local Guide · 9 reviews · 23 photos · 9 months ago</div>
+        <p>I am visiting this gym regularly, and while the equipment and space are decent, the air conditioning was not working, which made the workout experience very uncomfortable. During workouts, proper ventilation and cooling are extremely …</p>
+      </div>
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <div class="author">Mundru Tanmai Bhargav</div>
+        <div class="meta">Local Guide · 665 reviews · 2,627 photos · 5 months ago</div>
+        <p>The gym is fortunate to have a trainer like Mr. Alwin, who is exceptionally good at what he does. His multilingual communication style makes members feel comfortable and keeps every session engaging and effective. …</p>
+      </div>
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <div class="author">Vijaya's Beautiful World</div>
+        <div class="meta">2 reviews · 9 months ago</div>
+        <p>I’ve been training at PRIME FITNESS CLUB (The Largest Gym in Marathahalli) for the past 2 years, and it has been a truly rewarding experience. A big thanks to trainer Ravi Kumar, who is highly experienced, supportive, and always ensures …</p>
+      </div>
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <div class="author">Sonam Thami</div>
+        <div class="meta">3 reviews · 3 photos · 9 months ago</div>
+        <p>The AC hasn’t been working for the past week, and there aren’t even any fans. It’s extremely hot ,we literally feel like we’re suffocating while working out. I had to leave without completing my workout because it was unbearable. Very disappointing management. Please fix this immediately.</p>
+      </div>
+      <div class="review">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <div class="author">Kamagonda Prasad</div>
+        <div class="meta">Local Guide · 18 reviews · 9 photos · 4 years ago</div>
+        <p>Excellent place for gym lovers..!! This place is well maintained and almost all sorts of equipment is available. Been working out from the last 3 months, i really loved it. …</p>
+        <p><em>Owner reply: Thanks for your review Sir</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq reveal" data-section="faq" data-element="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <details>
+      <summary>What are the opening hours?</summary>
+      <p>Monday‑Thursday: 5:30 AM–12 PM and 4 PM–10 PM; Friday: 5:30 AM–12 PM and 4 PM–10 PM (Christmas Day schedule); Saturday‑Sunday: 7 AM–12 PM and 4 PM–9 PM.</p>
+    </details>
+    <details>
+      <summary>Do you have multilingual trainers?</summary>
+      <p>Yes, members highlight trainer Alwin for his multilingual communication that makes sessions comfortable and effective.</p>
+    </details>
+    <details>
+      <summary>Is air‑conditioning available?</summary>
+      <p>The gym provides air‑conditioning; occasional maintenance may affect performance, and the team works to resolve any issues promptly.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact reveal" data-section="contact" data-element="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2>Get In Touch</h2>
+    </div>
+    <div class="info">
+      <div>
+        <h3>Location</h3>
+        <p data-bind="address">862/B,VTR PLAZA,2nd floor,4th main road, Tulsi Theater Rd, Marathahalli, Bengaluru, Karnataka 560037</p>
+        <h3>Opening Hours</h3>
+        <table>
+          <tbody id="hoursTable"></tbody>
+        </table>
+        <p><span data-live-hours-status></span></p>
+      </div>
+      <div class="map">
+        <iframe src="https://maps.google.com/maps?q=PRIME%20FITNESS%20CLUB(The%20Largest%20GYM%20In%20Marathahalli)%2C%20862%2FB%2CVTR%20PLAZA%2C2nd%20floor%2C4th%20main%20road%2C%20Tulsi%20Theater%20Rd%2C%20Marathahalli%2C%20Bengaluru%2C%20Karnataka%20560037&t=&z=16&ie=UTF8&iwloc=B&output=embed" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+    <form id="inquiryForm">
+      <input type="text" id="inqName" placeholder="Your Name" required>
+      <input type="tel" id="inqContact" placeholder="Phone or WhatsApp" required>
+      <textarea id="inqMsg" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Inquiry</button>
+      <p id="formStatus"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer data-section="footer" data-element="footer">
+  <div class="container">
+    © 2026 PRIME FITNESS CLUB.
+  </div>
+</footer>
+
+<!-- Mobile Sticky Action Bar -->
+<div class="sticky-bottom" data-section="mobileActionBar">
+  <a href="tel:07411784815"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2h12v20H6z"/></svg>Call</a>
+  <a href="https://wa.me/917411784815?text=Hi%20PRIME%20FITNESS%20CLUB%2C%20I%20would%20like%20to%20book%20a%20session"><svg viewBox="0 0 24 24" fill="none"><path d="M20 2L4 12l5 2 5 5 2-5 8-16z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+// Mobile navigation
+const hamburger = document.getElementById('hamburgerBtn');
+const drawer = document.getElementById('mobileDrawer');
+const drawerClose = document.getElementById('drawerClose');
+hamburger.addEventListener('click',()=>drawer.classList.add('open'));
+drawerClose.addEventListener('click',()=>drawer.classList.remove('open'));
+drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>drawer.classList.remove('open')));
+
+// Lightbox
+function openLightbox(src){
+  const lb = document.getElementById('lightbox');
+  lb.querySelector('img').src = src;
+  lb.classList.add('active');
+}
+function closeLightbox(e){
+  if(e.target.id==='lightbox' || e.target.tagName==='IMG'){
+    document.getElementById('lightbox').classList.remove('active');
+  }
+}
+
+// Live hours status
+const hoursData = [
+  {"day":"Monday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},
+  {"day":"Tuesday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},
+  {"day":"Wednesday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},
+  {"day":"Thursday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},
+  {"day":"Friday","hours":"(Christmas Day): 5:30 AM – 12 PM, 4 – 10 PM"},
+  {"day":"Saturday","hours":"7 AM – 12 PM, 4 – 9 PM"},
+  {"day":"Sunday","hours":"7 AM – 12 PM, 4 – 9 PM"}
+];
+function parseRange(range){
+  const [start,end]=range.split('–').map(s=>s.trim());
+  const to24 = t=>{let [h,m]=t.split(' ');let [hh,mm]=h.split(':');hh=+hh; if(t.includes('PM') && hh!==12)hh+=12; if(t.includes('AM') && hh===12)hh=0; return hh*60+ (mm?+mm:0);};
+  return [to24(start),to24(end)];
+}
+function updateLiveStatus(){
+  const now = new Date();
+  const dayName = now.toLocaleDateString('en-US',{weekday:'long'});
+  const entry = hoursData.find(d=>d.day===dayName);
+  const spanList = document.querySelectorAll('[data-live-hours-status]');
+  if(!entry){spanList.forEach(s=>s.textContent='Hours unavailable');return;}
+  const ranges = entry.hours.split(',').map(r=>r.trim()).filter(r=>!r.startsWith('('));
+  const nowMins = now.getHours()*60+now.getMinutes();
+  let open = false;
+  for(let r of ranges){
+    const [s,e]=parseRange(r);
+    if(nowMins>=s && nowMins<=e){open=true;break;}
+  }
+  const status = open?`Open Now · ${entry.hours}`:`Closed Now · ${entry.hours}`;
+  spanList.forEach(s=>s.textContent=status);
+}
+updateLiveStatus();
+setInterval(updateLiveStatus,60000);
+
+// Populate hours table
+function populateHours(){
+  const tbody=document.getElementById('hoursTable');
+  hoursData.forEach(d=>{
+    const tr=document.createElement('tr');
+    const tdDay=document.createElement('td'); tdDay.textContent=d.day;
+    const tdHours=document.createElement('td'); tdHours.textContent=d.hours;
+    tr.append(tdDay,tdHours);
+    tbody.appendChild(tr);
+  });
+}
+populateHours();
+
+// Reveal on scroll
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');}});},{threshold:0.1});
+reveals.forEach(el=>observer.observe(el));
+
+// Form handling (simulated)
+document.getElementById('inquiryForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const status=document.getElementById('formStatus');
+  status.textContent='Sending...';
+  setTimeout(()=>{status.textContent='Thank you! We will contact you shortly.';},1200);
+});
+</script>
+
+
+  <div id="mtw-lightbox" onclick="this.style.display='none'" style="position:fixed;inset:0;background:rgba(10,15,28,0.92);display:none;align-items:center;justify-content:center;z-index:99999;padding:24px;backdrop-filter:blur(8px);cursor:zoom-out;">
+    <img id="mtw-lightbox-img" src="" alt="Preview" style="max-width:92vw;max-height:88vh;border-radius:16px;box-shadow:0 28px 70px rgba(0,0,0,0.55);object-fit:contain;" />
+  </div>
+  <script data-mtw-bridge="1">
+    // Fallback global lightbox if bespoke page calls openLightbox()
+    if (typeof window.openLightbox !== 'function') {
+      window.openLightbox = function(src) {
+        const lb = document.getElementById('mtw-lightbox');
+        const img = document.getElementById('mtw-lightbox-img');
+        if (lb && img && src) { img.src = src; lb.style.display = 'flex'; }
+      };
+    }
+
+    // Live data-bind sync (keeps AI Studio Data tab edits live on bespoke sites)
+    (function() {
+      const bindings = {"businessName":"PRIME FITNESS CLUB","tagline":"Open from sunrise to late night, PRIME FITNESS CLUB offers a spacious gym, a wide range of equipment and dedicated trainers like Alwin and Ravi Kumar, who are praised for their supportive, multilingual coaching.","description":"Located on the 2nd floor of VTR Plaza in Marathahalli, our gym welcomes members from 5:30 AM and again from 4 PM daily. Guests consistently commend the variety of equipment and the attentive, experienced trainers who make each session effective.","phone":"074117 84815","address":"862/B,VTR PLAZA,2nd floor,4th main road, Tulsi Theater Rd, Marathahalli, Bengaluru, Karnataka 560037","badgeText":"Fitness · Marathahalli","ctaText":"Book a Session via WhatsApp","footerNote":"© 2026 PRIME FITNESS CLUB."};
+      document.querySelectorAll('[data-bind]').forEach((el) => {
+        const key = el.getAttribute('data-bind');
+        if (key && bindings[key] !== undefined && bindings[key] !== '') {
+          el.textContent = bindings[key];
+        }
+      });
+    })();
+
+    // Live Open Now / Closed indicator for elements with [data-live-hours-status]
+    (function() {
+      const targets = document.querySelectorAll('[data-live-hours-status]');
+      if (!targets.length) return;
+      const rows = [{"day":"Monday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},{"day":"Tuesday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},{"day":"Wednesday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},{"day":"Thursday","hours":"5:30 AM – 12 PM, 4 – 10 PM"},{"day":"Friday","hours":"(Christmas Day): 5:30 AM – 12 PM, 4 – 10 PM"},{"day":"Saturday","hours":"7 AM – 12 PM, 4 – 9 PM"},{"day":"Sunday","hours":"7 AM – 12 PM, 4 – 9 PM"}];
+      if (!Array.isArray(rows) || !rows.length) return;
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const now = new Date();
+      const todayName = days[now.getDay()];
+      const row = rows.find((r) => String(r.day || '').toLowerCase().startsWith(todayName.slice(0, 3).toLowerCase()));
+      if (!row || !row.hours) return;
+      const hStr = String(row.hours);
+      let label = todayName + ': ' + hStr;
+      let isOpen = false;
+      if (/open 24/i.test(hStr)) {
+        label = 'Open 24 Hours';
+        isOpen = true;
+      } else if (/closed/i.test(hStr)) {
+        label = 'Closed Today';
+        isOpen = false;
+      } else {
+        const m = hStr.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*[–\-to]+\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+        if (m) {
+          const toMin = (h, min, ap) => {
+            let hr = parseInt(h, 10);
+            const mn = parseInt(min || '0', 10);
+            const mer = (ap || '').toLowerCase();
+            if (mer === 'pm' && hr < 12) hr += 12;
+            if (mer === 'am' && hr === 12) hr = 0;
+            return hr * 60 + mn;
+          };
+          const startMin = toMin(m[1], m[2], m[3] || m[6]);
+          const endMin = toMin(m[4], m[5], m[6]);
+          const curMin = now.getHours() * 60 + now.getMinutes();
+          isOpen = curMin >= startMin && curMin <= endMin;
+          label = isOpen ? 'Open Now · ' + hStr : 'Closed Now · ' + hStr;
+        }
+      }
+      targets.forEach((el) => {
+        el.textContent = label;
+        el.setAttribute('data-open', isOpen ? 'true' : 'false');
+      });
+    })();
+
+    // Scroll reveal + subtle 3D tilt (with safety fallback so nothing stays hidden)
+    (function() {
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && reveals.length) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        reveals.forEach((el) => obs.observe(el));
+        setTimeout(() => {
+          reveals.forEach((el) => el.classList.add('visible'));
+        }, 1600);
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+
+      document.querySelectorAll('.tilt-3d').forEach((card) => {
+        card.style.transformStyle = 'preserve-3d';
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = 'perspective(900px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg) translateY(-3px)';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    })();
+
+    // Inquiry form fallback (WhatsApp redirect or in-page confirmation)
+    (function() {
+      const form = document.getElementById('inquiryForm');
+      if (!form || form.dataset.mtwBound) return;
+      form.dataset.mtwBound = '1';
+      const useWa = true;
+      const waDigits = '917411784815';
+      const bizName = 'PRIME FITNESS CLUB';
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = (document.getElementById('inqName')?.value || form.querySelector('input[type="text"]')?.value || '').trim();
+        const contact = (document.getElementById('inqContact')?.value || form.querySelector('input[type="tel"],input[type="email"]')?.value || '').trim();
+        const msg = (document.getElementById('inqMsg')?.value || form.querySelector('textarea')?.value || '').trim();
+        const st = document.getElementById('formStatus');
+        if (useWa && waDigits) {
+          const text = encodeURIComponent('Hi ' + bizName + ', my name is ' + name + (contact ? ' (' + contact + ')' : '') + '. ' + msg);
+          window.open('https://wa.me/' + waDigits + '?text=' + text, '_blank', 'noopener');
+          if (st) st.textContent = 'Opening WhatsApp with your inquiry...';
+        } else {
+          if (st) st.textContent = 'Thank you! Your inquiry has been noted.';
+          form.reset();
+        }
+      });
+    })();
+
+    // AI Studio Edit Mode element inspector bridge
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('studio') !== '1') return;
+      let editMode = false;
+      let selectedEl = null;
+
+      const hoverBox = document.createElement('div');
+      hoverBox.style.cssText = 'position:fixed;pointer-events:none;z-index:99998;border:2px dashed #2563eb;background:rgba(37,99,235,0.06);border-radius:8px;display:none;transition:all 80ms ease;';
+      const hoverTag = document.createElement('div');
+      hoverTag.style.cssText = 'position:absolute;top:-24px;left:0;background:#2563eb;color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.18);';
+      hoverBox.appendChild(hoverTag);
+      document.body.appendChild(hoverBox);
+
+      const selectBox = document.createElement('div');
+      selectBox.style.cssText = 'position:fixed;pointer-events:none;z-index:99999;border:2px solid #0f172a;background:rgba(15,23,42,0.05);border-radius:8px;display:none;';
+      const selectTag = document.createElement('div');
+      selectTag.style.cssText = 'position:absolute;top:-24px;left:0;background:#0f172a;color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;';
+      selectBox.appendChild(selectTag);
+      document.body.appendChild(selectBox);
+
+      function positionBox(box, tagEl, target) {
+        if (!target) { box.style.display = 'none'; return; }
+        const r = target.getBoundingClientRect();
+        box.style.display = 'block';
+        box.style.top = r.top + 'px';
+        box.style.left = r.left + 'px';
+        box.style.width = r.width + 'px';
+        box.style.height = r.height + 'px';
+        tagEl.textContent = target.getAttribute('data-element') || target.getAttribute('data-section') || '';
+      }
+
+      window.addEventListener('message', function(e) {
+        if (!e.data) return;
+        if (e.data.type === 'STUDIO_SET_EDIT_MODE') {
+          editMode = Boolean(e.data.enabled);
+          if (!editMode) { hoverBox.style.display = 'none'; selectBox.style.display = 'none'; selectedEl = null; }
+        }
+        if (e.data.type === 'STUDIO_CLEAR_SELECTION') {
+          selectedEl = null; selectBox.style.display = 'none';
+        }
+      });
+
+      document.addEventListener('mousemove', function(e) {
+        if (!editMode) return;
+        const target = e.target.closest('[data-element]');
+        if (!target || target === selectedEl) { hoverBox.style.display = 'none'; return; }
+        positionBox(hoverBox, hoverTag, target);
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!editMode) return;
+        const target = e.target.closest('[data-element]');
+        if (!target) return;
+        e.preventDefault(); e.stopPropagation();
+        selectedEl = target;
+        hoverBox.style.display = 'none';
+        positionBox(selectBox, selectTag, target);
+        window.parent.postMessage({
+          type: 'STUDIO_ELEMENT_SELECTED',
+          tag: target.getAttribute('data-element'),
+          section: target.getAttribute('data-section'),
+          label: target.getAttribute('data-label') || target.getAttribute('data-element'),
+          snippet: (target.textContent || '').trim().slice(0, 140),
+        }, '*');
+      }, true);
+
+      window.addEventListener('scroll', function() {
+        if (editMode && selectedEl) positionBox(selectBox, selectTag, selectedEl);
+      }, { passive: true });
+    })();
+  </script>
+
+<script>
+(function(){
+  async function checkRevoked() {
+    try {
+      const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const st = await res.json();
+      if (st && st.revoked) {
+        document.open();
+        document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview Access Revoked</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#f8fafc;font-family:Inter,sans-serif;padding:24px;"><div style="max-width:440px;background:#1e293b;border:1px solid rgba(148,163,184,0.2);border-radius:20px;padding:34px;text-align:center;"><div style="width:52px;height:52px;margin:0 auto 16px;border-radius:14px;background:rgba(239,68,68,0.16);color:#f87171;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;">!</div><h1 style="font-size:20px;margin:0 0 10px;">Preview Access Revoked</h1><p style="font-size:14px;color:#94a3b8;line-height:1.6;margin:0;">The private website preview for <strong>PRIME FITNESS CLUB(The Largest GYM In Marathahalli)</strong> has been revoked by the administrator.</p></div></body></html>');
+        document.close();
+      }
+    } catch {}
+  }
+  checkRevoked();
+  setInterval(checkRevoked, 12000);
+})();
+</script>
+</body>
+</html>
