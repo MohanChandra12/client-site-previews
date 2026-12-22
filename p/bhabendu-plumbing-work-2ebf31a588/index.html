@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhabendu Plumbing Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#907860;
+  --accent:#484830;
+  --surface:#fffbeb;
+  --bg:#fffdf9;
+  --ink:#212529;
+  --muted:#6c757d;
+  --border:#e0e0e0;
+  --radius:8px;
+  --font-heading:"Outfit",sans-serif;
+  --font-body:"Plus Jakarta Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+}
+a{color:var(--primary);text-decoration:none;}
+img{max-width:100%;display:block;}
+.container{
+  padding-inline:clamp(20px,4vw,44px);
+  max-width:1200px;
+  margin-inline:auto;
+}
+button{
+  cursor:pointer;
+  border:none;
+  font-family:inherit;
+}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;flex-shrink:0;}
+/* Navbar */
+#navbar{
+  position:sticky;top:0;z-index:1000;background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.8rem 0;
+}
+#navbar .brand{font-family:var(--font-heading);font-weight:600;color:var(--primary);font-size:1.25rem;}
+#navbar ul{list-style:none;display:flex;gap:1.5rem;}
+#navbar ul li a{font-weight:500;color:var(--ink);}
+#navbar .cta{background:var(--primary);color:#fff;padding:0.5rem 1rem;border-radius:var(--radius);font-weight:500;}
+#navbar .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;}
+#navbar .hamburger span{width:22px;height:2px;background:var(--ink);}
+@media(max-width:768px){
+  #navbar ul{display:none;}
+  #navbar .cta{display:none;}
+  #navbar .hamburger{display:flex;}
+}
+/* Mobile drawer */
+#mobileDrawer{
+  position:fixed;top:0;right:-100%;width:250px;height:100vh;background:var(--surface);
+  box-shadow:-2px 0 8px rgba(0,0,0,0.1);transition:right 0.3s ease;
+  padding:2rem 1rem;z-index:999;
+}
+#mobileDrawer.open{right:0;}
+#mobileDrawer ul{list-style:none;display:flex;flex-direction:column;gap:1rem;}
+#mobileDrawer a{color:var(--ink);font-weight:500;}
+#mobileDrawer .close{position:absolute;top:1rem;right:1rem;font-size:1.5rem;cursor:pointer;}
+/* Hero */
+#hero{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  min-height:80vh;overflow:hidden;
+}
+#hero .text{
+  padding:2rem 0;
+}
+#hero .text h1{
+  font-family:var(--font-heading);font-weight:700;font-size:clamp(2rem,5vw,3.5rem);
+  color:var(--ink);
+}
+#hero .text p{
+  margin-top:0.8rem;font-size:1rem;color:var(--muted);
+}
+#hero .badges{display:flex;gap:0.8rem;margin-top:1rem;align-items:center;}
+#hero .badge{
+  background:var(--primary);color:#fff;padding:0.3rem 0.6rem;border-radius:var(--radius);
+  font-size:0.85rem;display:flex;align-items:center;gap:0.4rem;
+}
+#hero .cta-group{margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;}
+#hero .cta-group a{
+  display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1rem;border-radius:var(--radius);
+  font-weight:500;transition:transform 0.2s;
+}
+#hero .cta-group a.primary{background:var(--primary);color:#fff;}
+#hero .cta-group a.secondary{background:var(--accent);color:#fff;}
+#hero .cta-group a:hover{transform:translateY(-2px);}
+#hero .image{
+  position:relative;
+}
+#hero .image::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,15,24,0.82),rgba(10,15,24,0.28));
+}
+#hero img{width:100%;height:100%;object-fit:cover;}
+@media(max-width:768px){
+  #hero{grid-template-columns:1fr;}
+  #hero .image{order:2;height:250px;}
+}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+/* Sections */
+section{padding:3rem 0;}
+section .section-title{font-family:var(--font-heading);font-weight:600;font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:1.5rem;color:var(--ink);}
+.grid{display:grid;gap:1.5rem;}
+/* Services */
+.service-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;transition:box-shadow 0.3s;
+}
+.service-card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.service-tag{
+  display:inline-block;background:var(--accent);color:#fff;padding:0.2rem 0.5rem;border-radius:var(--radius);
+  font-size:0.75rem;margin-bottom:0.6rem;
+}
+/* Process */
+.process-step{
+  background:var(--surface);border-left:4px solid var(--primary);padding:1rem 1.5rem;
+  border-radius:var(--radius);
+}
+.process-step h3{font-size:1.1rem;margin-bottom:0.4rem;color:var(--primary);}
+.process-step p{color:var(--muted);font-size:0.95rem;}
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;}
+.gallery img{border-radius:var(--radius);cursor:pointer;transition:transform 0.3s;}
+.gallery img:hover{transform:scale(1.03);}
+#lightboxOverlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:10000;
+}
+#lightboxOverlay img{max-width:90vw;max-height:90vh;border-radius:var(--radius);}
+#lightboxOverlay .close{
+  position:absolute;top:1.5rem;right:1.5rem;font-size:2rem;color:#fff;cursor:pointer;
+}
+/* Reviews */
+.review-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.2rem;display:flex;flex-direction:column;gap:0.6rem;
+}
+.review-stars{color:#f5c518;display:flex;gap:2px;}
+.review-author{font-weight:500;color:var(--primary);}
+.review-date{font-size:0.85rem;color:var(--muted);}
+.review-text{font-size:0.95rem;color:var(--ink);}
+/* FAQ */
+details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:0.8rem;padding:0.8rem;}
+summary{font-weight:500;cursor:pointer;display:flex;align-items:center;gap:0.5rem;}
+summary::marker{display:none;}
+summary:after{
+  content:"▼";margin-left:auto;transition:transform 0.3s;
+}
+details[open] summary:after{transform:rotate(180deg);}
+details p{margin-top:0.6rem;color:var(--muted);font-size:0.95rem;}
+/* Contact */
+#contact form{display:flex;flex-direction:column;gap:1rem;max-width:600px;}
+#contact input, #contact textarea{
+  padding:0.8rem;border:1px solid var(--border);border-radius:var(--radius);
+  font-family:inherit;font-size:1rem;
+}
+#contact button{
+  background:var(--primary);color:#fff;padding:0.8rem 1.2rem;border:none;border-radius:var(--radius);
+  font-weight:500;transition:transform 0.2s;
+}
+#contact button:hover{transform:translateY(-2px);}
+/* Footer */
+footer{background:var(--surface);padding:2rem 0;text-align:center;font-size:0.9rem;color:var(--muted);}
+footer a{color:var(--primary);}
+/* Mobile sticky bar */
+#mobileBar{
+  position:fixed;bottom:0;left:0;right:0;background:var(--primary);display:flex;justify-content:center;gap:1rem;
+  padding:0.6rem;z-index:999;display:none;
+}
+#mobileBar a{
+  color:#fff;display:flex;align-items:center;gap:0.4rem;font-weight:500;
+}
+@media(max-width:768px){
+  #mobileBar{display:flex;}
+}
+</style>
+<style id="studio-live-tokens">
+    :root { --primary: #907860; --accent: #484830; --surface: #fffbeb; --bg: #fffdf9; }
+    html, body { overflow-x: hidden; }
+    a svg, button svg, .btn svg { width: 18px; height: 18px; max-width: 22px; max-height: 22px; flex-shrink: 0; }
+    nav ul, header ul, footer ul { list-style: none; }
+    img { max-width: 100%; }
+    @media (max-width: 768px) {
+      .hero-grid, .hero-bento, .bento-grid, .hero-inner { grid-template-columns: 1fr !important; flex-direction: column !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="navbar" data-section="@navbar">
+  <div class="brand" data-element="@navbar.brand" data-bind="businessName">Bhabendu Plumbing Work</div>
+  <nav>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="https://wa.me/917623833553?text=Hi%20Bhabendu%20Plumbing%20Work%2C%20I%20would%20like%20to%20book%20an%20appointment%20%2F%20inquire." class="cta" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <div class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<div id="mobileDrawer" aria-hidden="true">
+  <div class="close" id="drawerClose">&times;</div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<section id="hero" data-section="@hero">
+  <div class="container grid">
+    <div class="text reveal">
+      <div class="badges">
+        <div class="badge" data-element="@hero.badge">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+          Plumbing Services · Whitefield
+        </div>
+        <div class="badge" data-element="@hero.rating">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          5.0★ Verified Google Rating
+        </div>
+        <span class="badge" data-live-hours-status>Closed Now</span>
+      </div>
+      <h1 data-element="@hero.headline">Reliable Plumbing Solutions Across Whitefield</h1>
+      <p data-element="@hero.tagline">Professional plumbing installations and repairs based out of Sathya Sai Layout, trusted with a 5.0-star rating by local residents.</p>
+      <div class="cta-group">
+        <a href="https://wa.me/917623833553?text=Hi%20Bhabendu%20Plumbing%20Work%2C%20I%20would%20like%20to%20book%20an%20appointment%20%2F%20inquire." class="primary" target="_blank" rel="noopener">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="tel:07623833553" class="secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.5 2.53.77 3.88.77a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 3.5a1 1 0 011-1H6.5a1 1 0 011 1c0 1.35.26 2.67.77 3.88a1 1 0 01-.21 1.11l-2.44 2.3z"/></svg>
+          Call Directly
+        </a>
+      </div>
+    </div>
+    <div class="image reveal">
+      <img src="./assets/photo-0.jpg" alt="Bhabendu Plumbing Work hero image">
+    </div>
+  </div>
+</section>
+
+<section id="services" data-section="@services">
+  <div class="container">
+    <h2 class="section-title">Core Plumbing Services</h2>
+    <p class="subtitle">Straightforward, dependable plumbing solutions for residences and commercial spaces.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div class="service-card reveal" data-element="@services">
+        <div class="service-tag">Repairs</div>
+        <h3>General Plumbing &amp; Leak Repairs</h3>
+        <p>Fixing leaking faucets, cracked pipes, water pressure issues, and routine plumbing wear-and-tear.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-tag">Installation</div>
+        <h3>Sanitaryware &amp; Fixture Installation</h3>
+        <p>Accurate fitting of taps, showers, sink units, toilet fittings, and bathroom accessories.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-tag">Maintenance</div>
+        <h3>Pipeline &amp; Drainage Maintenance</h3>
+        <p>Water supply line connections, blockage clearing, and wastewater drainage management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" data-section="@process">
+  <div class="container">
+    <h2 class="section-title">How We Resolve Your Plumbing Issues</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div class="process-step reveal">
+        <h3>01 – Contact &amp; Request</h3>
+        <p>Reach out via call or WhatsApp with details of your plumbing issue and your Whitefield address.</p>
+      </div>
+      <div class="process-step reveal">
+        <h3>02 – Inspection &amp; Assessment</h3>
+        <p>We evaluate the pipeline, fixture, or leakage on-site to determine the appropriate solution.</p>
+      </div>
+      <div class="process-step reveal">
+        <h3>03 – Clean, Durable Fix</h3>
+        <p>The repair or installation is carried out thoroughly and checked to guarantee smooth, leak-free operation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" data-section="@gallery">
+  <div class="container">
+    <h2 class="section-title">Our Work Gallery</h2>
+    <div class="gallery">
+      <img src="./assets/photo-0.jpg" alt="Gallery image 1" onclick="openLightbox('./assets/photo-0.jpg')">
+      <img src="./assets/photo-1.jpg" alt="Gallery image 2" onclick="openLightbox('./assets/photo-1.jpg')">
+      <img src="./assets/photo-10.jpg" alt="Gallery image 3" onclick="openLightbox('./assets/photo-10.jpg')">
+      <img src="./assets/photo-11.jpg" alt="Gallery image 4" onclick="openLightbox('./assets/photo-11.jpg')">
+      <img src="./assets/photo-12.jpg" alt="Gallery image 5" onclick="openLightbox('./assets/photo-12.jpg')">
+      <img src="./assets/photo-13.jpg" alt="Gallery image 6" onclick="openLightbox('./assets/photo-13.jpg')">
+      <img src="./assets/photo-2.jpg" alt="Gallery image 7" onclick="openLightbox('./assets/photo-2.jpg')">
+      <img src="./assets/photo-3.jpg" alt="Gallery image 8" onclick="openLightbox('./assets/photo-3.jpg')">
+      <img src="./assets/photo-4.jpg" alt="Gallery image 9" onclick="openLightbox('./assets/photo-4.jpg')">
+      <img src="./assets/photo-5.jpg" alt="Gallery image 10" onclick="openLightbox('./assets/photo-5.jpg')">
+      <img src="./assets/photo-6.jpg" alt="Gallery image 11" onclick="openLightbox('./assets/photo-6.jpg')">
+      <img src="./assets/photo-7.jpg" alt="Gallery image 12" onclick="openLightbox('./assets/photo-7.jpg')">
+    </div>
+  </div>
+</section>
+
+<section id="about" data-section="@about">
+  <div class="container grid" style="grid-template-columns:1fr 1fr;align-items:center;">
+    <div class="reveal">
+      <h2 class="section-title" data-element="@about.heading">Dependable Plumbing Service in Sathya Sai Layout</h2>
+      <p data-bind="description">Bhabendu Plumbing Work delivers focused, reliable plumbing services to homes and properties across Whitefield, Bengaluru. Consistently praised by local clients for good, thorough workmanship, we ensure your pipework, water lines, and sanitary fixtures run without hassle.</p>
+    </div>
+    <div class="reveal">
+      <img src="./assets/photo-1.jpg" alt="About image">
+    </div>
+  </div>
+</section>
+
+<section id="reviews" data-section="@reviews">
+  <div class="container">
+    <h2 class="section-title">Endorsed by Bengaluru Homeowners</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+        </div>
+        <div class="review-author">ravi subbu</div>
+        <div class="review-date">a week ago</div>
+        <div class="review-text">Very good work</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+        </div>
+        <div class="review-author">Santosh Jena</div>
+        <div class="review-date">3 weeks ago</div>
+        <div class="review-text">Good working Plumber</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M12 .587l3.668 7.571L24 9.423l-6 5.847 1.416 8.262L12 18.896l-7.416 4.636L6 15.27 0 9.423l8.332-1.265z"/></svg>
+        </div>
+        <div class="review-author">Bharth Kumar</div>
+        <div class="review-date">a week ago</div>
+        <div class="review-text">Very good work</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-section="@faq">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <details>
+      <summary>Where is Bhabendu Plumbing Work located?</summary>
+      <p>The business operates out of Sathya Sai Layout, Whitefield, Bengaluru, Karnataka 560066.</p>
+    </details>
+    <details>
+      <summary>Can I request assistance via WhatsApp?</summary>
+      <p>Yes, direct WhatsApp inquiries are enabled for quick scheduling and service requests.</p>
+    </details>
+    <details>
+      <summary>What kinds of plumbing jobs do you handle?</summary>
+      <p>We carry out general plumbing repairs, sanitary and tap fittings, pipe maintenance, and leakage fixes for local properties.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact" data-section="@contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <p>Ready to fix that leak or install a new fixture? Reach out now.</p>
+    <form id="inquiryForm">
+      <input type="text" id="inqName" placeholder="Your Name" required>
+      <input type="tel" id="inqContact" placeholder="Phone or WhatsApp" required>
+      <textarea id="inqMsg" rows="4" placeholder="Brief description of the issue" required></textarea>
+      <button type="submit">Send Inquiry</button>
+      <div id="formStatus" style="margin-top:0.5rem;font-size:0.9rem;"></div>
+    </form>
+    <h3 style="margin-top:2rem;">Our Location</h3>
+    <p data-bind="address">Sathya Sai Layout, Whitefield, Bengaluru, Karnataka 560066</p>
+    <iframe src="https://maps.google.com/maps?q=bhabendu%20PLUMBING%20WORK%2C%20Sathya%20Sai%20Layout%2C%20Whitefield%2C%20Bengaluru%2C%20Karnataka%20560066&t=&z=16&ie=UTF8&iwloc=B&output=embed" loading="lazy" width="100%" height="300" style="border:0;border-radius:var(--radius);" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+  </div>
+</section>
+
+<footer data-section="@footer">
+  <div class="container">
+    <p>© 2026 Bhabendu Plumbing Work.</p>
+    <p><a href="https://www.google.com/maps/place/bhabendu+PLUMBING+WORK/" target="_blank" rel="noopener">View on Google Maps</a></p>
+  </div>
+</footer>
+
+<div id="mobileBar">
+  <a href="tel:07623833553"><svg xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.5 2.53.77 3.88.77a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 3.5a1 1 0 011-1H6.5a1 1 0 011 1c0 1.35.26 2.67.77 3.88a1 1 0 01-.21 1.11l-2.44 2.3z"/></svg>Call</a>
+  <a href="https://wa.me/917623833553?text=Hi%20Bhabendu%20Plumbing%20Work%2C%20I%20would%20like%20to%20book%20an%20appointment%20%2F%20inquire." target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>WhatsApp</a>
+</div>
+
+<div id="lightboxOverlay" onclick="closeLightbox()">
+  <span class="close" onclick="closeLightbox(event)">&times;</span>
+  <img id="lightboxImg" src="" alt="Enlarged view">
+</div>
+
+<script>
+/* Mobile Nav */
+const hamburger = document.getElementById('hamburgerBtn');
+const drawer = document.getElementById('mobileDrawer');
+const drawerClose = document.getElementById('drawerClose');
+hamburger.addEventListener('click',()=>{drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');});
+drawerClose.addEventListener('click',()=>{drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');});
+drawer.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');});});
+
+/* Lightbox */
+function openLightbox(src){
+  const overlay=document.getElementById('lightboxOverlay');
+  const img=document.getElementById('lightboxImg');
+  img.src=src;
+  overlay.style.display='flex';
+}
+function closeLightbox(e){
+  if(e) e.stopPropagation();
+  document.getElementById('lightboxOverlay').style.display='none';
+}
+
+/* Reveal on scroll */
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');}});},{threshold:0.1});
+reveals.forEach(el=>observer.observe(el));
+
+/* Live Hours Status (simple placeholder) */
+document.querySelectorAll('[data-live-hours-status]').forEach(el=>{el.textContent='Closed Now';});
+
+/* Inquiry Form (simulated) */
+document.getElementById('inquiryForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const status=document.getElementById('formStatus');
+  status.style.color='var(--primary)';
+  status.textContent='Thank you! We will contact you shortly.';
+  this.reset();
+});
+</script>
+
+
+  <div id="mtw-lightbox" onclick="this.style.display='none'" style="position:fixed;inset:0;background:rgba(10,15,28,0.92);display:none;align-items:center;justify-content:center;z-index:99999;padding:24px;backdrop-filter:blur(8px);cursor:zoom-out;">
+    <img id="mtw-lightbox-img" src="" alt="Preview" style="max-width:92vw;max-height:88vh;border-radius:16px;box-shadow:0 28px 70px rgba(0,0,0,0.55);object-fit:contain;" />
+  </div>
+  <script data-mtw-bridge="1">
+    // Fallback global lightbox if bespoke page calls openLightbox()
+    if (typeof window.openLightbox !== 'function') {
+      window.openLightbox = function(src) {
+        const lb = document.getElementById('mtw-lightbox');
+        const img = document.getElementById('mtw-lightbox-img');
+        if (lb && img && src) { img.src = src; lb.style.display = 'flex'; }
+      };
+    }
+
+    // Live data-bind sync (keeps AI Studio Data tab edits live on bespoke sites)
+    (function() {
+      const bindings = {"businessName":"Bhabendu Plumbing Work","tagline":"Professional plumbing installations and repairs based out of Sathya Sai Layout, trusted with a 5.0-star rating by local residents.","description":"Bhabendu Plumbing Work delivers focused, reliable plumbing services to homes and properties across Whitefield, Bengaluru. Consistently praised by local clients for good, thorough workmanship, we ensure your pipework, water lines, and sanitary fixtures run without hassle.","phone":"076238 33553","address":"Sathya Sai Layout, Whitefield, Bengaluru, Karnataka 560066","badgeText":"Plumbing Services · Whitefield","ctaText":"Chat on WhatsApp","footerNote":"© 2026 Bhabendu Plumbing Work."};
+      document.querySelectorAll('[data-bind]').forEach((el) => {
+        const key = el.getAttribute('data-bind');
+        if (key && bindings[key] !== undefined && bindings[key] !== '') {
+          el.textContent = bindings[key];
+        }
+      });
+    })();
+
+    // Live Open Now / Closed indicator for elements with [data-live-hours-status]
+    (function() {
+      const targets = document.querySelectorAll('[data-live-hours-status]');
+      if (!targets.length) return;
+      const rows = [];
+      if (!Array.isArray(rows) || !rows.length) return;
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const now = new Date();
+      const todayName = days[now.getDay()];
+      const row = rows.find((r) => String(r.day || '').toLowerCase().startsWith(todayName.slice(0, 3).toLowerCase()));
+      if (!row || !row.hours) return;
+      const hStr = String(row.hours);
+      let label = todayName + ': ' + hStr;
+      let isOpen = false;
+      if (/open 24/i.test(hStr)) {
+        label = 'Open 24 Hours';
+        isOpen = true;
+      } else if (/closed/i.test(hStr)) {
+        label = 'Closed Today';
+        isOpen = false;
+      } else {
+        const m = hStr.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*[–\-to]+\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+        if (m) {
+          const toMin = (h, min, ap) => {
+            let hr = parseInt(h, 10);
+            const mn = parseInt(min || '0', 10);
+            const mer = (ap || '').toLowerCase();
+            if (mer === 'pm' && hr < 12) hr += 12;
+            if (mer === 'am' && hr === 12) hr = 0;
+            return hr * 60 + mn;
+          };
+          const startMin = toMin(m[1], m[2], m[3] || m[6]);
+          const endMin = toMin(m[4], m[5], m[6]);
+          const curMin = now.getHours() * 60 + now.getMinutes();
+          isOpen = curMin >= startMin && curMin <= endMin;
+          label = isOpen ? 'Open Now · ' + hStr : 'Closed Now · ' + hStr;
+        }
+      }
+      targets.forEach((el) => {
+        el.textContent = label;
+        el.setAttribute('data-open', isOpen ? 'true' : 'false');
+      });
+    })();
+
+    // Scroll reveal + subtle 3D tilt (with safety fallback so nothing stays hidden)
+    (function() {
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && reveals.length) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        reveals.forEach((el) => obs.observe(el));
+        setTimeout(() => {
+          reveals.forEach((el) => el.classList.add('visible'));
+        }, 1600);
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+
+      document.querySelectorAll('.tilt-3d').forEach((card) => {
+        card.style.transformStyle = 'preserve-3d';
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = 'perspective(900px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg) translateY(-3px)';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    })();
+
+    // Inquiry form fallback (WhatsApp redirect or in-page confirmation)
+    (function() {
+      const form = document.getElementById('inquiryForm');
+      if (!form || form.dataset.mtwBound) return;
+      form.dataset.mtwBound = '1';
+      const useWa = true;
+      const waDigits = '917623833553';
+      const bizName = 'Bhabendu Plumbing Work';
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = (document.getElementById('inqName')?.value || form.querySelector('input[type="text"]')?.value || '').trim();
+        const contact = (document.getElementById('inqContact')?.value || form.querySelector('input[type="tel"],input[type="email"]')?.value || '').trim();
+        const msg = (document.getElementById('inqMsg')?.value || form.querySelector('textarea')?.value || '').trim();
+        const st = document.getElementById('formStatus');
+        if (useWa && waDigits) {
+          const text = encodeURIComponent('Hi ' + bizName + ', my name is ' + name + (contact ? ' (' + contact + ')' : '') + '. ' + msg);
+          window.open('https://wa.me/' + waDigits + '?text=' + text, '_blank', 'noopener');
+          if (st) st.textContent = 'Opening WhatsApp with your inquiry...';
+        } else {
+          if (st) st.textContent = 'Thank you! Your inquiry has been noted.';
+          form.reset();
+        }
+      });
+    })();
+
+    // AI Studio Edit Mode element inspector bridge
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('studio') !== '1') return;
+      let editMode = false;
+      let selectedEl = null;
+
+      const hoverBox = document.createElement('div');
+      hoverBox.style.cssText = 'position:fixed;pointer-events:none;z-index:99998;border:2px dashed #2563eb;background:rgba(37,99,235,0.06);border-radius:8px;display:none;transition:all 80ms ease;';
+      const hoverTag = document.createElement('div');
+      hoverTag.style.cssText = 'position:absolute;top:-24px;left:0;background:#2563eb;color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.18);';
+      hoverBox.appendChild(hoverTag);
+      document.body.appendChild(hoverBox);
+
+      const selectBox = document.createElement('div');
+      selectBox.style.cssText = 'position:fixed;pointer-events:none;z-index:99999;border:2px solid #0f172a;background:rgba(15,23,42,0.05);border-radius:8px;display:none;';
+      const selectTag = document.createElement('div');
+      selectTag.style.cssText = 'position:absolute;top:-24px;left:0;background:#0f172a;color:#fff;font-family:Inter,sans-serif;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;';
+      selectBox.appendChild(selectTag);
+      document.body.appendChild(selectBox);
+
+      function positionBox(box, tagEl, target) {
+        if (!target) { box.style.display = 'none'; return; }
+        const r = target.getBoundingClientRect();
+        box.style.display = 'block';
+        box.style.top = r.top + 'px';
+        box.style.left = r.left + 'px';
+        box.style.width = r.width + 'px';
+        box.style.height = r.height + 'px';
+        tagEl.textContent = target.getAttribute('data-element') || target.getAttribute('data-section') || '';
+      }
+
+      window.addEventListener('message', function(e) {
+        if (!e.data) return;
+        if (e.data.type === 'STUDIO_SET_EDIT_MODE') {
+          editMode = Boolean(e.data.enabled);
+          if (!editMode) { hoverBox.style.display = 'none'; selectBox.style.display = 'none'; selectedEl = null; }
+        }
+        if (e.data.type === 'STUDIO_CLEAR_SELECTION') {
+          selectedEl = null; selectBox.style.display = 'none';
+        }
+      });
+
+      document.addEventListener('mousemove', function(e) {
+        if (!editMode) return;
+        const target = e.target.closest('[data-element]');
+        if (!target || target === selectedEl) { hoverBox.style.display = 'none'; return; }
+        positionBox(hoverBox, hoverTag, target);
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!editMode) return;
+        const target = e.target.closest('[data-element]');
+        if (!target) return;
+        e.preventDefault(); e.stopPropagation();
+        selectedEl = target;
+        hoverBox.style.display = 'none';
+        positionBox(selectBox, selectTag, target);
+        window.parent.postMessage({
+          type: 'STUDIO_ELEMENT_SELECTED',
+          tag: target.getAttribute('data-element'),
+          section: target.getAttribute('data-section'),
+          label: target.getAttribute('data-label') || target.getAttribute('data-element'),
+          snippet: (target.textContent || '').trim().slice(0, 140),
+        }, '*');
+      }, true);
+
+      window.addEventListener('scroll', function() {
+        if (editMode && selectedEl) positionBox(selectBox, selectTag, selectedEl);
+      }, { passive: true });
+    })();
+  </script>
+
+<script>
+(function(){
+  async function checkRevoked() {
+    try {
+      const res = await fetch('./status.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const st = await res.json();
+      if (st && st.revoked) {
+        document.open();
+        document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview Access Revoked</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#f8fafc;font-family:Inter,sans-serif;padding:24px;"><div style="max-width:440px;background:#1e293b;border:1px solid rgba(148,163,184,0.2);border-radius:20px;padding:34px;text-align:center;"><div style="width:52px;height:52px;margin:0 auto 16px;border-radius:14px;background:rgba(239,68,68,0.16);color:#f87171;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;">!</div><h1 style="font-size:20px;margin:0 0 10px;">Preview Access Revoked</h1><p style="font-size:14px;color:#94a3b8;line-height:1.6;margin:0;">The private website preview for <strong>bhabendu PLUMBING WORK</strong> has been revoked by the administrator.</p></div></body></html>');
+        document.close();
+      }
+    } catch {}
+  }
+  checkRevoked();
+  setInterval(checkRevoked, 12000);
+})();
+</script>
+</body>
+</html>
